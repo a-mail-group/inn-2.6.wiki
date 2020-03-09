@@ -1,42 +1,28 @@
-```
-RFC-3977    6.2.   Retrieval of Articles and Article Sections
+## Disclaimer
+The code shown here is pseudocode in C. It is just written for better understanding the INN software internals.
 
-   The ARTICLE, BODY, HEAD, and STAT commands are very similar.  They
-   differ only in the parts of the article that are presented to the
-   client and in the successful response code. ....
+## How INN retrieves an article using its message-id.
 
-6.2.1 ARTICLE
-   Syntax
-     ARTICLE message-id
-     ARTICLE number
-     ARTICLE
-...
-   Parameters
-     number        Requested article number
-     n             Returned article number
-     message-id    Article message-id
-```
+A client requests an article sending `ARTICLE <some-message-id-1832984392@some.usenet-host.tld>`.
 
-Case 1: The client request an article specifying the **Message-ID**.
+INN will do
+```C
+// Ahead of time
+struct history *History = ...;
 
-```
-ARTICLE <some-message-id-1832984392@some.usenet-host.tld>
-```
+// At request time.
+char *msg_id = "<some-message-id-1832984392@some.usenet-host.tld>"; // except, that it's not a literal.
 
-Case 2: The client requests an article specifying the **Article-Number** after selecting the containing **Newsgroup**.
+TOKEN token;
+ARTHANDLE *ARThandle;
 
-```
-GROUP some.news.group.flonk
-ARTICLE 238
-```
+if(!HISlookup(History, msg_id, NULL, NULL, NULL, TOKEN &token)
+    SEND_ERROR_AND_RETURN();
 
-Case 3: The client requests an article without specifying anything.
+ARThandle = SMretrieve(token, RETR_ALL);
+if(ARThandle == NULL)
+    SEND_ERROR_AND_RETURN();
 
-```
-GROUP some.news.group.flonk
-NEXT
-NEXT
-NEXT
-ARTICLE
+SEND_ARTICLE(ARThandle);
 ```
 
