@@ -7,9 +7,6 @@ A client requests an article sending `ARTICLE <some-message-id-1832984392@some.u
 
 INN will do
 ```C
-// Ahead of time
-struct history *History = ...;
-
 // At request time.
 char *msg_id = "<some-message-id-1832984392@some.usenet-host.tld>"; // except, that it's not a literal.
 
@@ -26,3 +23,28 @@ if(ARThandle == NULL)
 SEND_ARTICLE(ARThandle);
 ```
 
+## How INN retrieves an article using its number.
+
+* A client first selects a newsgroup sending `GROUP some.news.group.flonk`.
+* Then, the client selects an article sending `ARTICLE 238`.
+
+INN will do
+```C
+// during "GROUP some.news.group.flonk"
+char* GRPcur = "some.news.group.flonk";
+
+// when selecting the article.
+ARTNUM artnum = 238;
+
+TOKEN token;
+ARTHANDLE *ARThandle;
+
+if(!OVgetartinfo(GRPcur, artnum, &token))
+    SEND_ERROR_AND_RETURN();
+
+ARThandle = SMretrieve(token, RETR_ALL);
+if(ARThandle == NULL)
+    SEND_ERROR_AND_RETURN();
+
+SEND_ARTICLE(ARThandle);
+```
