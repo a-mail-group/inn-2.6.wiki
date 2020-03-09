@@ -13,7 +13,7 @@ char *msg_id = "<some-message-id-1832984392@some.usenet-host.tld>"; // except, t
 TOKEN token;
 ARTHANDLE *ARThandle;
 
-if(!HISlookup(History, msg_id, NULL, NULL, NULL, TOKEN &token)
+if(!HISlookup(History, msg_id, NULL, NULL, NULL, &token)
     SEND_ERROR_AND_RETURN();
 
 ARThandle = SMretrieve(token, RETR_ALL);
