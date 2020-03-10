@@ -44,7 +44,7 @@ OVclosesearch(handle);
 ```
 
 In addition to simply looping over the overview-database, INN will perform further
-processing: it uses the `cace_add()`-function to stash the storage-token in the
+processing: it uses the `cache_add()`-function to stash the storage-token in the
 message-id cache, to speed up a later retrieval of the articles using the message-id.
 
 ```C
@@ -63,7 +63,7 @@ while (OVsearch(handle, &artnum, &data, &len, &token, NULL)) {
     /* Populate the Message-ID cache. */
     r = find_message_id(data);
     if(r) {
-       cace_add(HashMessageId(r),token);
+       cache_add(HashMessageId(r),token);
        free(r);
     }
     
