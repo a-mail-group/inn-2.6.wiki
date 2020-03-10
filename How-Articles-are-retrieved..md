@@ -8,7 +8,8 @@ A client requests an article sending `ARTICLE <some-message-id-1832984392@some.u
 INN will do
 ```C
 // At request time.
-char *msg_id = "<some-message-id-1832984392@some.usenet-host.tld>"; // except, that it's not a literal.
+char *msg_id = "<some-message-id-1832984392@some.usenet-host.tld>";
+// except, that it's not a literal.
 
 TOKEN token;
 ARTHANDLE *ARThandle;
@@ -22,6 +23,7 @@ if(ARThandle == NULL)
 
 SEND_ARTICLE(ARThandle);
 ```
+![Figure: Retrieving Article by MsgID](article-msgid.svg)
 
 ## How INN retrieves an article using its number.
 
@@ -48,3 +50,5 @@ if(ARThandle == NULL)
 
 SEND_ARTICLE(ARThandle);
 ```
+![Figure: Retrieving Article by Number](article-artnum.svg)
+
