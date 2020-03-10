@@ -16,7 +16,7 @@ See [here](https://github.com/a-mail-group/inn-2.6/blob/master/nnrpd/article.c#L
     }
 ```
 
-## `(X)OVER` using Message-ID
+## `(X)OVER` using range
 
 `OVER 10-700`
 
