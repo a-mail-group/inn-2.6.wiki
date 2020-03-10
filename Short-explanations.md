@@ -1,3 +1,5 @@
+# 3 Ways How clients request articles
+
 ```
 RFC-3977    6.2.   Retrieval of Articles and Article Sections
 
